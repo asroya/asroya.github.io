@@ -4,7 +4,7 @@
 	--web-scale-to-fit: true;
 	--web-scale-to-fit-type: width;
 	--web-scale-on-resize: true;
-	--web-show-scale-controls: true;
+	--web-show-scale-controls: false;
 	--web-center-horizontally: true;
 	--web-enable-deep-linking: true;
 }
@@ -31,7 +31,7 @@
 	--web-scale-to-fit: true;
 	--web-scale-to-fit-type: width;
 	--web-scale-on-resize: true;
-	--web-show-scale-controls: true;
+	--web-show-scale-controls: false;
 	--web-center-horizontally: true;
 	--web-enable-deep-linking: true;
 }
@@ -193665,7 +193665,7 @@
 	width: 758px;
 	height: 406px;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 41px;
@@ -193703,7 +193703,7 @@
 	width: 137px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 245px;
@@ -193717,7 +193717,7 @@
 	width: 1304px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 181px;
@@ -193731,7 +193731,7 @@
 	width: 1220px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 181px;
@@ -193745,7 +193745,7 @@
 	width: 935px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 181px;
@@ -193759,7 +193759,7 @@
 	width: 1432px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 181px;
@@ -193773,7 +193773,7 @@
 	width: 741px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 72px;
@@ -193787,7 +193787,7 @@
 	width: 872px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 72px;
@@ -193801,7 +193801,7 @@
 	width: 282px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 72px;
@@ -193815,7 +193815,7 @@
 	width: 551px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 72px;
@@ -193831,7 +193831,7 @@
 	line-height: 100px;
 	margin-top: -22px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 56px;
@@ -193847,7 +193847,7 @@
 	line-height: 100px;
 	margin-top: -22px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 56px;
@@ -193863,7 +193863,7 @@
 	line-height: 100px;
 	margin-top: -22px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 56px;
@@ -193879,7 +193879,7 @@
 	line-height: 100px;
 	margin-top: -22px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 56px;
@@ -193895,7 +193895,7 @@
 	line-height: 120px;
 	margin-top: -28px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -193912,7 +193912,7 @@
 	line-height: 120px;
 	margin-top: -28px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -193929,7 +193929,7 @@
 	line-height: 120px;
 	margin-top: -28px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -193946,7 +193946,7 @@
 	line-height: 120px;
 	margin-top: -28px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -194385,7 +194385,7 @@
 	width: 137px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 245px;
@@ -194423,7 +194423,7 @@
 	width: 137px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 245px;
@@ -194461,7 +194461,7 @@
 	width: 137px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 245px;
@@ -254023,7 +254023,7 @@
 	width: 124px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -254037,7 +254037,7 @@
 	width: 195px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -254051,7 +254051,7 @@
 	width: 245px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -254065,7 +254065,7 @@
 	width: 289px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 64px;
@@ -268671,7 +268671,7 @@
 	width: 46px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 81px;
@@ -268709,7 +268709,7 @@
 	width: 46px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 81px;
@@ -268747,7 +268747,7 @@
 	width: 46px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 81px;
@@ -268785,7 +268785,7 @@
 	width: 46px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Helvetica;
+	font-family: Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: bold;
 	font-size: 81px;
@@ -268801,7 +268801,7 @@
 	line-height: 50px;
 	margin-top: -8px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 34px;
@@ -268817,7 +268817,7 @@
 	line-height: 50px;
 	margin-top: -8px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 34px;
@@ -268833,7 +268833,7 @@
 	line-height: 50px;
 	margin-top: -8px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 34px;
@@ -268849,7 +268849,7 @@
 	line-height: 50px;
 	margin-top: -8px;
 	text-align: left;
-	font-family: Neue Montreal;
+	font-family: "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	font-style: normal;
 	font-weight: lighter;
 	font-size: 34px;
@@ -269007,7 +269007,7 @@
 	width: 197px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 56px;
@@ -269021,7 +269021,7 @@
 	width: 197px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 56px;
@@ -269035,7 +269035,7 @@
 	width: 197px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 56px;
@@ -269049,7 +269049,7 @@
 	width: 197px;
 	white-space: nowrap;
 	text-align: left;
-	font-family: Monument Extended;
+	font-family: "Monument Extended", "Arial Black", "Helvetica Neue", Helvetica, sans-serif;
 	font-style: normal;
 	font-weight: normal;
 	font-size: 56px;

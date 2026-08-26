@@ -1,0 +1,8 @@
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+*.sketch
+*.xd
+*.fig
