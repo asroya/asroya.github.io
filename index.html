@@ -4,6 +4,8 @@
 <meta charset="utf-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KEEPING IT MOVING</title>
 <link rel="stylesheet" type="text/css" id="applicationStylesheet" href="styles.css"/>
 <script id="applicationScript">
@@ -91930,10 +91932,10 @@ window.application = new Application();
 			</svg>
 		</div>
 	<div id="Rectangle_815">
-		<iframe src="https://player.vimeo.com/video/408885965" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+		<iframe src="https://player.vimeo.com/video/408885965" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"></iframe>
 	</div>
 	<div id="Rectangle_827">
-		<iframe src="https://player.vimeo.com/video/408886191" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+		<iframe src="https://player.vimeo.com/video/408886191" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"></iframe>
 	</div>
 	<div id="Group_5555">
 		<div id="Group_4_A4_Group_20699">
@@ -92052,14 +92054,15 @@ window.application = new Application();
 		</svg>
 	</div>
 	<div id="Rectangle_828">
-		<iframe src="https://player.vimeo.com/video/408884830" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+		<iframe src="https://player.vimeo.com/video/408884830" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"></iframe>
 	</div>
 	<div id="Rectangle_829">
-		<iframe src="https://player.vimeo.com/video/408899586" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+		<iframe src="https://player.vimeo.com/video/408899586" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"></iframe>
 	</div>
 </div>
 
-<div id="ViewScaleSlider">
+
+<div id="ViewScaleSlider">
 
 	<input id="ViewScaleSliderInput" type="range" value="100" min="5" max="400" step="1" oninput="application.sliderChangeHandler(event)" onchange="application.sliderChangeHandler(event)"></input>
 	
