@@ -16,7 +16,9 @@
  * Code subject to change.
  **/
 
-if (window.console==null) { window["console"] = { log : function() {} } }; // some browsers do not set console
+if (window.console==null) { window["console"] = { log : function() {}, warn : function() {}, error : function() {} } }; // some browsers do not set console
+if (typeof window.console.warn!="function") { window.console.warn = window.console.log; }
+if (typeof window.console.error!="function") { window.console.error = window.console.log; }
 
 var Application = function() {
 	// event constants
@@ -117,7 +119,9 @@ var Application = function() {
 			}
 	
 			if (self.refreshPageForChanges) {
-				self.setupRefreshForChanges();
+				if (self.setupRefreshForChanges()==false) {
+					self.logError("Automatic refresh for changes is disabled");
+				}
 			}
 	
 			self.initialized = true;
@@ -152,7 +156,13 @@ var Application = function() {
 	///////////////////////////////////////
 
 	self.setupRefreshForChanges = function() {
-		self.refreshRequest = new XMLHttpRequest();
+		try {
+			self.refreshRequest = new XMLHttpRequest();
+		}
+		catch (error) {
+			self.logError("Could not create the request to check for updates", error);
+			return false;
+		}
 
 		if (!self.refreshRequest) {
 			return false;
@@ -197,6 +207,12 @@ var Application = function() {
 					}
 
 					self.refreshRequest.onload = self.refreshOnLoadOnceHandler;
+					self.refreshRequest.onerror = function() {
+						self.logError("Could not reach the page to check for updates");
+					}
+					self.refreshRequest.ontimeout = function() {
+						self.logError("Couldn't find page to check for updates");
+					}
 
 					// In some browsers (Chrome & Safari) this error occurs at send: 
 					// 
@@ -222,8 +238,11 @@ var Application = function() {
 				else {
 					self.refreshRequest = new XMLHttpRequest();
 					self.refreshRequest.onreadystatechange = self.refreshHandler;
+					self.refreshRequest.onerror = function() {
+						self.logError("Could not reach the page to check for updates");
+					}
 					self.refreshRequest.ontimeout = function() {
-						self.log("Couldn't find page to check for updates");
+						self.logError("Couldn't find page to check for updates");
 					}
 					
 					var method;
@@ -307,13 +326,13 @@ var Application = function() {
 
 				}
 				else {
-					self.log('There was a problem with the request.');
+					self.logError("Refresh request failed with status: " + self.refreshRequest.status);
 				}
 
 			}
 		}
 		catch( error ) {
-			//console.log('Caught Exception: ' + error);
+			self.logError("Refresh check failed", error);
 		}
 	}
 
@@ -368,7 +387,9 @@ var Application = function() {
 			notification.style.opacity = "0";
 			notification.style.filter = "drop-shadow( 0px 0px 0px rgba(0,0,0, .5))";
 			setTimeout(function() {
-				notification.parentNode.removeChild(notification);
+				if (notification.parentNode) {
+					notification.parentNode.removeChild(notification);
+				}
 			}, duration)
 		}, duration);
 
@@ -532,9 +553,9 @@ var Application = function() {
 			// InvalidAccessError: A parameter or an operation is not supported by the underlying object
 			// Place script after stylesheet
 
-			console.log(error);
+			self.logError("Could not read the stylesheet rules", error);
 			if (error.toString().indexOf("The operation is insecure")!=-1) {
-				console.log("Load the stylesheet before the script or load the stylesheet inline until it can be loaded on a server")
+				self.logError("Load the stylesheet before the script or load the stylesheet inline until it can be loaded on a server")
 			}
 			return [];
 		}
@@ -923,7 +944,12 @@ var Application = function() {
 		}
 		catch(error) {
 			//self.log(error);
-			rule.conditionText = self.inclusionQuery;
+			try {
+				rule.conditionText = self.inclusionQuery;
+			}
+			catch (fallbackError) {
+				self.logError("Could not enable the view media query", fallbackError);
+			}
 		}
 	}
 
@@ -933,7 +959,12 @@ var Application = function() {
 			rule.media.mediaText = self.exclusionQuery;
 		}
 		catch(error) {
-			rule.conditionText = self.exclusionQuery;
+			try {
+				rule.conditionText = self.exclusionQuery;
+			}
+			catch (fallbackError) {
+				self.logError("Could not disable the view media query", fallbackError);
+			}
 		}
 	}
 
@@ -944,6 +975,14 @@ var Application = function() {
 		}
 		catch (error) {
 			// In IE 11: Object doesn't support this action
+			try {
+				var event = document.createEvent("Event");
+				event.initEvent(self.NAVIGATION_CHANGE, true, true);
+				window.dispatchEvent(event);
+			}
+			catch (fallbackError) {
+				self.logError("Could not dispatch the view change event", fallbackError);
+			}
 		}
 	}
 
@@ -1666,7 +1705,7 @@ var Application = function() {
 						viewsFound.push(mediaId);
 
 						if (viewsNotFound.indexOf(mediaId)!=-1) {
-							viewsNotFound.splice(viewsNotFound.indexOf(mediaId));
+							viewsNotFound.splice(viewsNotFound.indexOf(mediaId), 1);
 						}
 
 						break;
@@ -1680,7 +1719,7 @@ var Application = function() {
 					self.addView(selectorText, cssRule);
 
 					if (viewsNotFound.indexOf(selectorText)!=-1) {
-						viewsNotFound.splice(viewsNotFound.indexOf(selectorText));
+						viewsNotFound.splice(viewsNotFound.indexOf(selectorText), 1);
 					}
 
 					break;
@@ -1689,8 +1728,8 @@ var Application = function() {
 		}
 
 		if (viewsNotFound.length) {
-			console.log("Could not find the following views:" + viewsNotFound.join(",") + "");
-			console.log("Views found:" + viewsFound.join(",") + "");
+			self.logError("Could not find the following views:" + viewsNotFound.join(",") + "");
+			self.logError("Views found:" + viewsFound.join(",") + "");
 		}
 	}
 
@@ -1734,6 +1773,7 @@ var Application = function() {
 		else {
 			var event = new Event(self.STATE_NOT_FOUND);
 			self.stateName = name;
+			self.logError("Could not find the view: " + name);
 			window.dispatchEvent(event);
 		}
 	}
@@ -1768,7 +1808,12 @@ var Application = function() {
 			else {
 				self.setViewVariables(self.currentView);
 				self.hideViews();
-				self.enableMediaQuery(state.rule);
+				if (state) {
+					self.enableMediaQuery(state.rule);
+				}
+				else {
+					self.logError("No media query rule was found for the view: " + actionTargetValue);
+				}
 				self.scaleViewIfNeeded(targetView);
 				self.updateViewLabel();
 				self.updateURL();
@@ -1776,7 +1821,8 @@ var Application = function() {
 		}
 		else {
 			var stateEvent = new Event(self.STATE_NOT_FOUND);
-			self.stateName = name;
+			self.stateName = actionTargetValue;
+			self.logError("Could not find the view: " + actionTargetValue);
 			window.dispatchEvent(stateEvent);
 		}
 		
@@ -1864,6 +1910,11 @@ var Application = function() {
 				view = self.getVisibleView();
 			}
 
+			if (view==null) {
+				self.logError("No visible view was found to scale");
+				return;
+			}
+
 			var isViewScaled = view.getAttributeNS(null, self.SIZE_STATE_NAME)=="false" ? false : true;
 
 			if (isViewScaled) {
@@ -1889,6 +1940,7 @@ var Application = function() {
 			self.updateViewLabel();
 		}
 		else {
+			self.logError("Could not find a view for the URL fragment: " + fragment);
 			window.dispatchEvent(new Event(self.VIEW_NOT_FOUND));
 		}
 	}
@@ -1904,6 +1956,7 @@ var Application = function() {
 			self.updateViewLabel();
 		}
 		else {
+			self.logError("Could not find a view for the URL fragment: " + fragment);
 			window.dispatchEvent(new Event(self.VIEW_NOT_FOUND));
 		}
 	}
@@ -1989,9 +2042,12 @@ var Application = function() {
 			 error = new Error("Stack");
 		  }
 		  catch (e) {
-			 
+			 self.logError("Could not create the stack trace error", e);
+			 return null;
 		  }
 		}
+
+		if (error==null) return null;
 		
 		if ("stack" in error) {
 		  value = error.stack;
@@ -2020,6 +2076,21 @@ var Application = function() {
 
 	self.log = function(value) {
 		console.log.apply(this, [value]);
+	}
+
+	self.logError = function(message, error) {
+		if (typeof console.error=="function") {
+			if (error!=null) {
+				console.error(message, error);
+			}
+			else {
+				console.error(message);
+			}
+		}
+		else {
+			self.log(message);
+			if (error!=null) self.log(error);
+		}
 	}
 	
 	// initialize on load
