@@ -1,0 +1,17 @@
+{
+  "name": "asroya.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unit tests for the Application script inlined in index.html",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.9",
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.9"
+  }
+}
